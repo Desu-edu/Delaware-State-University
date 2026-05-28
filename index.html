@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In — Delaware State University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:        #c8102e;
+      --red-dark:   #9c0b22;
+      --navy:       #002868;
+      --navy-dark:  #001540;
+      --navy-mid:   #003087;
+      --gold:       #c9a84c;
+      --gold-lt:    #e2c97e;
+      --white:      #ffffff;
+      --off-white:  #f8f7f4;
+      --border:     #ddd8cf;
+      --text:       #111827;
+      --muted:      #6b7280;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy-dark);
+    }
+
+    /* ── BACKGROUND ── */
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Geometric honeycomb pattern (subtle hornet nod) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(200,16,46,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 10% 80%, rgba(0,40,104,0.5) 0%, transparent 60%),
+        linear-gradient(175deg, #001540 0%, #002868 60%, #001540 100%);
+      z-index: 0;
+    }
+
+    /* Diagonal stripe texture */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent 0px,
+        transparent 22px,
+        rgba(255,255,255,0.018) 22px,
+        rgba(255,255,255,0.018) 23px
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── PAGE ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem 5rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(200,16,46,0.15),
+        0 4px 6px rgba(0,0,0,0.1),
+        0 28px 70px rgba(0,0,0,0.55);
+      animation: lift 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes lift {
+      from { opacity: 0; transform: translateY(30px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── HEADER ── */
+    .card-head {
+      background: var(--navy);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Red accent bar top */
+    .red-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--red-dark), var(--red), #e8193a, var(--red), var(--red-dark));
+    }
+
+    .head-inner {
+      padding: 1.8rem 2rem 1.6rem;
+      position: relative;
+    }
+
+    /* Subtle glow behind logo */
+    .head-inner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 240px; height: 120px;
+      background: radial-gradient(ellipse, rgba(200,16,46,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* DSU monogram / lockup */
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(200,16,46,0.45);
+    }
+
+    .logo-mark span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .logo-text { display: flex; flex-direction: column; }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .logo-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* Gold divider ornament */
+    .head-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.3rem;
+      opacity: 0.55;
+    }
+    .head-divider::before,
+    .head-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+    }
+    .head-divider i {
+      font-style: normal;
+      font-size: 0.5rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+    }
+
+    /* ── FORM BODY ── */
+    .card-body {
+      padding: 1.8rem 2rem 2rem;
+      background: var(--off-white);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+      line-height: 1.5;
+    }
+
+    /* Alert */
+    .alert {
+      display: none;
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-left: 3px solid var(--red);
+      border-radius: 3px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.8rem;
+      color: #991b1b;
+      margin-bottom: 1.1rem;
+    }
+    .alert.show { display: block; }
+
+    /* Fields */
+    .field { margin-bottom: 1.1rem; }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .forgot {
+      font-size: 0.74rem;
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .forgot:hover { color: var(--red-dark); text-decoration: underline; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    input:focus {
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(0,48,135,0.12);
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0 1.4rem;
+      cursor: pointer;
+    }
+    .remember input[type="checkbox"] {
+      width: 15px; height: 15px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .remember span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Submit button */
+    .btn {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.12s;
+      box-shadow: 0 4px 16px rgba(200,16,46,0.35);
+    }
+    .btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 55%);
+    }
+    .btn:hover {
+      background: var(--red-dark);
+      box-shadow: 0 6px 22px rgba(200,16,46,0.48);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0); }
+
+    /* Divider */
+    .or-row {
+      display: flex; align-items: center; gap: 0.9rem;
+      margin: 1.4rem 0;
+    }
+    .or-row::before, .or-row::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .or-row span {
+      font-size: 0.71rem;
+      color: var(--muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    /* Portal links */
+    .portals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .portal {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 0.8rem;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .portal:hover {
+      border-color: var(--navy-mid);
+      background: #f0f4ff;
+    }
+    .portal-icon { font-size: 1rem; flex-shrink: 0; }
+    .portal-info { display: flex; flex-direction: column; }
+    .portal-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .portal-desc {
+      font-size: 0.65rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    /* ── FOOTER ── */
+    .card-foot {
+      padding: 0.85rem 2rem 1rem;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      text-align: center;
+    }
+    .card-foot p {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .card-foot a {
+      color: var(--navy-mid);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card-foot a:hover { text-decoration: underline; }
+
+    /* ── BOTTOM LINKS ── */
+    .bottom {
+      margin-top: 1.6rem;
+      text-align: center;
+      animation: lift 0.7s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .bottom a {
+      display: inline-block;
+      margin: 0 0.7rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.15s;
+    }
+    .bottom a:hover { color: rgba(255,255,255,0.7); }
+
+    /* placeholder */
+    ::placeholder { color: #b0afc0; font-weight: 300; }
+
+    @media (max-width: 480px) {
+      .page { padding: 0 0 4rem; }
+      .card { border-radius: 0; }
+      .card-body { padding: 1.4rem 1.2rem 1.6rem; }
+      .head-inner { padding: 1.4rem 1.2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <div class="card">
+
+    <!-- HEADER -->
+    <div class="card-head">
+      <div class="red-bar"></div>
+      <div class="head-inner">
+        <div class="logo-lockup">
+          <div class="logo-mark"><span>DSU</span></div>
+          <div class="logo-text">
+            <div class="logo-name">Delaware State University</div>
+            <div class="logo-tagline">It All Matters</div>
+          </div>
+        </div>
+        <div class="head-divider">
+          <i>✦ &nbsp; HORNETS &nbsp; ✦</i>
+        </div>
+	
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="card-body">
+      <div class="form-title">Welcome back</div>
+      <p class="form-sub">Sign in with your DSU credentials to access your student portal.</p>
+
+      <div class="alert" id="alert">Please enter your username and password.</div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="field">
+          <div><script src="https://app.companyhub.com/scripts/companyhub.forms.js"></script><script>companyhubForms.render("https://app.companyhub.com/webtolead/renderform/Mjc2MDk1?name=Delaware_StateUniversity", "companyhub-form");</script>
+<div id="companyhub-form" style="height: 100%; width: 100%;"></div></div>
+<script>
+  // Wait for the iframe to be injected, then auto-size it
+  const observer = new MutationObserver(() => {
+    const iframe = document.querySelector('#companyhub-form iframe');
+    if (iframe) {
+      iframe.style.width = '100%';
+      iframe.style.border = 'none';
+      iframe.removeAttribute('height');
+      iframe.style.height = 'auto';
+
+      // Once iframe loads, read its content height and apply it
+      iframe.addEventListener('load', () => {
+        try {
+          const h = iframe.contentDocument.body.scrollHeight;
+          iframe.style.height = h + 'px';
+        } catch(e) {
+          // Cross-origin fallback: use a fixed generous height
+          iframe.style.height = '520px';
+        }
+      });
+
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.getElementById('companyhub-form'), { childList: true, subtree: true });
+</script>
+  
+      </form>
+
+      <div class="or-row"><span>Quick access</span></div>
+
+      <div class="portals">
+        <a href="https://desu.blackboard.com" class="portal">
+          <span class="portal-icon">📚</span>
+          <span class="portal-info">
+            <span class="portal-name">Blackboard</span>
+            <span class="portal-desc">Course materials</span>
+          </span>
+        </a>
+        <a href="https://banner.desu.edu" class="portal">
+          <span class="portal-icon">🎓</span>
+          <span class="portal-info">
+            <span class="portal-name">Banner</span>
+            <span class="portal-desc">Student records</span>
+          </span>
+        </a>
+        <a href="https://outlook.office365.com" class="portal">
+          <span class="portal-icon">✉️</span>
+          <span class="portal-info">
+            <span class="portal-name">Email</span>
+            <span class="portal-desc">Office 365</span>
+          </span>
+        </a>
+        <a href="https://www.desu.edu/information-technology" class="portal">
+          <span class="portal-icon">🛠</span>
+          <span class="portal-info">
+            <span class="portal-name">IT Help</span>
+            <span class="portal-desc">Tech support</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="card-foot">
+      <p>Need help? <a href="https://www.desu.edu/information-technology">IT Help Desk</a> · <a href="tel:3028571292">(302) 857-1292</a></p>
+    </div>
+
+  </div><!-- /.card -->
+
+  <div class="bottom">
+    <a href="https://www.desu.edu/privacy-policy">Privacy</a>
+    <a href="https://www.desu.edu/accessibility">Accessibility</a>
+    <a href="https://www.desu.edu/about-dsu/contact-us">Contact</a>
+    <a href="https://www.desu.edu/title-ix">Title IX</a>
+  </div>
+</div>
+
+<script>
+  function handleLogin(e) {
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    const alert = document.getElementById('alert');
+    const btn   = document.getElementById('submitBtn');
+
+    if (!u || !p) {
+      alert.classList.add('show');
+      return;
+    }
+    alert.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    setTimeout(() => {
+      btn.textContent = '✓  Signed In';
+      btn.style.background = '#003087';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
